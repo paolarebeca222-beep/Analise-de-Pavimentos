@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PavimentAnalyst | Comparador Matricial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Paviment<span>Analyst</span></h1>
+            <p>Diagnóstico de precisão via Produto Interno do Traço</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <span class="drop-zone__prompt">Arraste a foto do asfalto aqui ou clique para selecionar</span>
+                    <input type="file" name="myFile" id="file-input" class="drop-zone__input" accept="image/*">
+                </div>
+            </section>
+
+            <section id="analysis-area" class="analysis-area hidden">
+                <div class="comparison-grid">
+                    <div class="preview-box">
+                        <h3>Imagem Analisada</h3>
+                        <canvas id="canvas-preview"></canvas>
+                        <p id="image-info">Aguardando processamento matricial...</p>
+                    </div>
+
+                    <div class="results-box">
+                        <h3>Diagnóstico de Similaridade</h3>
+                        <div id="results-list">
+                            <div class="result-item">
+                                <span>Asfalto Novo</span>
+                                <div class="progress-bar"><div class="progress" id="bar-novo" style="width: 0%"></div></div>
+                            </div>
+                            <div class="result-item">
+                                <span>Desgastado</span>
+                                <div class="progress-bar"><div class="progress" id="bar-desgastado" style="width: 0%"></div></div>
+                            </div>
+                            <div class="result-item">
+                                <span>Com Fissuras</span>
+                                <div class="progress-bar"><div class="progress" id="bar-fissuras" style="width: 0%"></div></div>
+                            </div>
+                            <div class="result-item">
+                                <span>Com Buracos</span>
+                                <div class="progress-bar"><div class="progress" id="bar-buracos" style="width: 0%"></div></div>
+                            </div>
+                        </div>
+                        <div id="final-verdict" class="verdict">
+                            </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 - Projeto Álgebra Linear: Comparador Matricial</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
